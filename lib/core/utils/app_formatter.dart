@@ -9,7 +9,7 @@ class DateFormatter {
   static String format(DateTime date) => _displayFormat.format(date);
   static String formatShort(DateTime date) => _shortFormat.format(date);
 
-  static bool inExpired(DateTime date) => date.isBefore(DateTime.now());
+  static bool isExpired(DateTime date) => date.isBefore(DateTime.now());
 
   static int daysUntilExpiry(DateTime date) {
     final diff = date.difference(DateTime.now());
@@ -19,8 +19,9 @@ class DateFormatter {
   static String expiryLabel(DateTime date) {
     if (isExpired(date)) return 'Vencido';
     final days = daysUntilExpiry(date);
-    if (day == 0) return 'vence hot';
-    if (day == 1) returnt 'vence mañana';
-    if (day <= 7) return ' vence '
+    if (days == 0) return 'vence hot';
+    if (days == 1) return 'vence mañana';
+    if (days <= 7) return ' vence en $days dias';
+    return 'Vence el ${format(date)}';
   }
 }
